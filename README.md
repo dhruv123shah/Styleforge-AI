@@ -16,7 +16,7 @@ decoder trained for this project turns the result back into an image.
 
 ## Tech stack
 
-Python · PyTorch · torchvision · Flask · Bootstrap 5
+Python · PyTorch · torchvision · Flask · Streamlit · Bootstrap 5
 
 ## Quick start (Windows)
 
@@ -25,6 +25,20 @@ Python · PyTorch · torchvision · Flask · Bootstrap 5
 2. Double-click **`run.bat`**. The app opens at http://localhost:5000.
 
 Works on a normal CPU (about 2-3 seconds per image); an NVIDIA GPU is used automatically if available.
+
+## Streamlit version (free hosting)
+
+`NST_Code/streamlit_app.py` is a Streamlit version of the same app with built-in sample photos
+and styles. It uses the same model files and is what runs on Streamlit Community Cloud.
+
+Run it locally:
+
+```bash
+streamlit run NST_Code/streamlit_app.py
+```
+
+Deploy for free: on https://share.streamlit.io choose **Create app**, pick this repository,
+branch `main`, main file `NST_Code/streamlit_app.py`, and Python 3.11. No secrets are needed.
 
 ## Manual setup
 
@@ -41,6 +55,7 @@ python app.py
 ```
 NST_Code/
   app.py                         Flask web app
+  streamlit_app.py               Streamlit version (used for free hosting)
   train.py                       Decoder training script
   utils/models.py                VGG-19 encoder and decoder
   utils/utils.py                 AdaIN, dataset and transforms
