@@ -1,0 +1,41 @@
+# macOS / Windows system files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Virtual environment and local settings
+.venv/
+venv/
+.env
+**/.vscode/
+
+# Logs
+*.log
+install_log.txt
+
+# Images uploaded through the app and generated results
+NST_Code/static/uploads/*
+!NST_Code/static/uploads/.gitkeep
+
+# Training snapshots (large, not needed to run the app)
+NST_Code/experiment/final_exp/sample_iter_*.png
+
+# Photos of real people kept out of the public repo
+Demo_IO_Images/
+NST_Code/examples/brad_pitt.jpg
+NST_Code/examples/stylized_brad_pitt*.jpg
+NST_Code/content_data/brad_pitt.jpg
+NST_Code/content_data/avril.jpg
+NST_Code/content_data/blonde_girl.jpg
+NST_Code/content_data/lenna.jpg
+
+# Picasso artworks (still under copyright) kept out of the public repo
+NST_Code/style_data/picasso_seated_nude_hr.jpg
+NST_Code/style_data/picasso_self_portrait.jpg
+NST_Code/style_data/la_muse.jpg
+NST_Code/examples/picasso_seated_nude_hr.jpg

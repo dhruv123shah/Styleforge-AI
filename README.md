@@ -1,0 +1,70 @@
+# StyleForge AI: Neural Style Transfer
+
+Turn any photo into artwork. Upload a **content** image (your photo) and a **style** image
+(a painting or sketch), and the app repaints the photo in that style in a few seconds. A slider
+controls how strongly the style is applied.
+
+It implements **AdaIN (Adaptive Instance Normalization)** from *"Arbitrary Style Transfer in
+Real-time with Adaptive Instance Normalization"* (Huang & Belongie, 2017): a pretrained VGG-19
+encoder extracts features, AdaIN matches the content features' statistics to the style's, and a
+decoder trained for this project turns the result back into an image.
+
+| Content | Style | Result |
+|---|---|---|
+| ![](NST_Code/examples/golden_gate.jpg) | ![](NST_Code/examples/sketch.png) | ![](NST_Code/examples/stylized_golden_gate_sketch.jpg) |
+| ![](NST_Code/examples/chicago.jpg) | ![](NST_Code/examples/woman_with_hat_matisse.jpg) | ![](NST_Code/examples/stylized_chicago_matisse.jpg) |
+
+## Tech stack
+
+Python · PyTorch · torchvision · Flask · Bootstrap 5
+
+## Quick start (Windows)
+
+1. Double-click **`install.bat`**. It sets up Python 3.11 and installs everything
+   (PyTorch is a large download; allow a few minutes).
+2. Double-click **`run.bat`**. The app opens at http://localhost:5000.
+
+Works on a normal CPU (about 2-3 seconds per image); an NVIDIA GPU is used automatically if available.
+
+## Manual setup
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cd NST_Code
+python app.py
+```
+
+## Project structure
+
+```
+NST_Code/
+  app.py                         Flask web app
+  train.py                       Decoder training script
+  utils/models.py                VGG-19 encoder and decoder
+  utils/utils.py                 AdaIN, dataset and transforms
+  vgg_normalised.pth             Pretrained VGG-19 weights
+  experiment/final_exp/          Trained decoder (decoder_final.pth) and training options
+  templates/index.html           Web page
+  examples/                      Example inputs and results
+  content_data/, style_data/     Sample images for training/testing
+code.ipynb                       Notebook visualising VGG feature maps
+Procfile                         Start command for hosting platforms (gunicorn)
+```
+
+## Training your own decoder
+
+```bash
+cd NST_Code
+python train.py --content_dir path/to/photos --style_dir path/to/paintings --epochs 20 --experiment my_run
+```
+
+The trained model in this repo was trained on COCO 2017 photos with 256 px crops
+(see `experiment/final_exp/options.txt`).
+
+## Credits
+
+- Method: X. Huang and S. Belongie, *Arbitrary Style Transfer in Real-time with Adaptive
+  Instance Normalization*, ICCV 2017.
+- Example photos and paintings are commonly used style-transfer test images.
