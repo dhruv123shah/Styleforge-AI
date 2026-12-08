@@ -1,5 +1,5 @@
-content_dir: /home/ubuntu/Desktop/AdaIN-style/coco2017test
-style_dir: /home/ubuntu/Desktop/AdaIN-style/style_dataset
+content_dir: data/coco2017test
+style_dir: data/style_dataset
 vgg: models/vgg_normalised.pth
 experiment: content1_style5
 gpu: 0

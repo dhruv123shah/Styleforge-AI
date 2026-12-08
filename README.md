@@ -4,14 +4,23 @@
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white) ![AdaIN](https://img.shields.io/badge/AdaIN-8B5CF6?style=flat-square)
 
-Turn any photo into artwork. Upload a **content** image (your photo) and a **style** image
-(a painting or sketch), and the app repaints the photo in that style in a few seconds. A slider
-controls how strongly the style is applied.
+### Turn any photo into a painting in a few seconds
 
-It implements **AdaIN (Adaptive Instance Normalization)** from *"Arbitrary Style Transfer in
-Real-time with Adaptive Instance Normalization"* (Huang & Belongie, 2017): a pretrained VGG-19
-encoder extracts features, AdaIN matches the content features' statistics to the style's, and a
-decoder trained for this project turns the result back into an image.
+## What it does
+
+Pick a **photo** (the content) and a **painting or sketch** (the style). StyleForge repaints your photo in that style, keeping the shapes of your photo but using the colours, brush strokes and textures of the artwork. A slider controls how strong the style is.
+
+## Why it's fast
+
+The original style transfer method from 2015 had to run hundreds of optimisation steps for every single image, which took minutes. StyleForge uses a newer method called **AdaIN** (Adaptive Instance Normalization, Huang & Belongie, 2017) that does it in **one pass**, so it takes about 2–3 seconds on a normal computer.
+
+In simple terms:
+
+1. A pretrained **VGG-19** network looks at both images and describes them as "features" (edges, textures, patterns).
+2. **AdaIN** takes the features of your photo and gives them the average colour and texture "statistics" of the painting.
+3. A **decoder**, trained for this project on thousands of COCO photos, turns those mixed features back into an image.
+
+## Examples
 
 | Content | Style | Result |
 |---|---|---|
@@ -20,9 +29,17 @@ decoder trained for this project turns the result back into an image.
 
 ## Tech stack
 
-Python · PyTorch · torchvision · Flask · Streamlit · Bootstrap 5
+| Part | Tools |
+|---|---|
+| Model | PyTorch, torchvision (VGG-19 encoder + trained decoder) |
+| Web apps | Flask + Bootstrap 5 (local), Streamlit (online demo) |
+| Training | COCO 2017 photos, 256 px crops |
 
-## Quick start (Windows)
+## Try it
+
+**Online:** open the [live demo](https://dhruv-styleforge-ai.streamlit.app/), choose a sample photo and style (or upload your own) and click the button. If the app is asleep, click the wake-up button and wait about 30 seconds.
+
+**On Windows (easiest):**
 
 1. Double-click **`install.bat`**. It sets up Python 3.11 and installs everything
    (PyTorch is a large download; allow a few minutes).
@@ -30,7 +47,8 @@ Python · PyTorch · torchvision · Flask · Streamlit · Bootstrap 5
 
 Works on a normal CPU (about 2-3 seconds per image); an NVIDIA GPU is used automatically if available.
 
-## Streamlit version (free hosting)
+<details>
+<summary><b>Streamlit version and free hosting</b></summary>
 
 `NST_Code/streamlit_app.py` is a Streamlit version of the same app with built-in sample photos
 and styles. It uses the same model files and is what runs on Streamlit Community Cloud.
@@ -44,7 +62,10 @@ streamlit run NST_Code/streamlit_app.py
 Deploy for free: on https://share.streamlit.io choose **Create app**, pick this repository,
 branch `main`, main file `NST_Code/streamlit_app.py`, and Python 3.11. No secrets are needed.
 
-## Manual setup
+</details>
+
+<details>
+<summary><b>Manual setup (any system)</b></summary>
 
 ```bash
 python3.11 -m venv .venv
@@ -54,7 +75,10 @@ cd NST_Code
 python app.py
 ```
 
-## Project structure
+</details>
+
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 NST_Code/
@@ -72,7 +96,10 @@ code.ipynb                       Notebook visualising VGG feature maps
 Procfile                         Start command for hosting platforms (gunicorn)
 ```
 
-## Training your own decoder
+</details>
+
+<details>
+<summary><b>Train your own decoder</b></summary>
 
 ```bash
 cd NST_Code
@@ -81,6 +108,14 @@ python train.py --content_dir path/to/photos --style_dir path/to/paintings --epo
 
 The trained model in this repo was trained on COCO 2017 photos with 256 px crops
 (see `experiment/final_exp/options.txt`).
+
+</details>
+
+## What I'd add next
+
+- Mix two styles in one image
+- Keep the original photo's colours as an option
+- Video style transfer, frame by frame
 
 ## Credits
 
