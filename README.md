@@ -2,7 +2,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Open_the_app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://dhruv-styleforge-ai.streamlit.app/)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white) [![CI](https://github.com/dhruv123shah/styleforge-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dhruv123shah/styleforge-ai/actions/workflows/ci.yml) ![AdaIN](https://img.shields.io/badge/AdaIN-8B5CF6?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white) [![CI](https://github.com/dhruv123shah/Styleforge-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/dhruv123shah/Styleforge-AI/actions/workflows/ci.yml) ![AdaIN](https://img.shields.io/badge/AdaIN-8B5CF6?style=flat-square)
 
 ### Turn any photo into a painting in a few seconds
 
