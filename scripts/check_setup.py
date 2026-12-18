@@ -21,7 +21,7 @@ try:
     import torch
     from utils.models import VGGEncoder, Decoder
     VGGEncoder(str(CODE / "vgg_normalised.pth"))
-    Decoder().load_state_dict(torch.load(CODE / "experiment" / "final_exp" / "decoder_final.pth", map_location="cpu"))
+    Decoder().load_state_dict(torch.load(CODE / "experiment" / "final_exp" / "decoder_final.pth", map_location="cpu", weights_only=True))
     print("[OK]   style-transfer models load")
     print("[OK]   NVIDIA GPU found - faster processing" if torch.cuda.is_available()
           else "[OK]   running on CPU (about 2-3 seconds per image)")

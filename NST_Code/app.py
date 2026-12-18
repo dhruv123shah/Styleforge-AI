@@ -42,7 +42,7 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 # map_location lets weights saved on a GPU machine load on any computer.
 encoder = VGGEncoder(str(VGG_PATH)).to(device)
 decoder = Decoder().to(device)
-decoder.load_state_dict(torch.load(DECODER_PATH, map_location=device))
+decoder.load_state_dict(torch.load(DECODER_PATH, map_location=device, weights_only=True))
 encoder.eval()
 decoder.eval()
 

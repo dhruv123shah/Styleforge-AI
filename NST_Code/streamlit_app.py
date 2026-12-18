@@ -274,7 +274,7 @@ def load_models():
     encoder = VGGEncoder(str(BASE_DIR / "vgg_normalised.pth")).to(device).eval()
     decoder = Decoder().to(device)
     decoder.load_state_dict(torch.load(BASE_DIR / "experiment" / "final_exp" / "decoder_final.pth",
-                                       map_location=device))
+                                       map_location=device, weights_only=True))
     decoder.eval()
     return encoder, decoder, device
 

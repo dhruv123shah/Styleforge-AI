@@ -108,8 +108,8 @@ def main():
     )
 
     if args.resume:
-        decoder.load_state_dict(torch.load(args.decoder_path, map_location=device))
-        optimizer.load_state_dict(torch.load(args.optimizer_path, map_location=device))
+        decoder.load_state_dict(torch.load(args.decoder_path, map_location=device, weights_only=True))
+        optimizer.load_state_dict(torch.load(args.optimizer_path, map_location=device, weights_only=True))
 
     print('Training...')
 
