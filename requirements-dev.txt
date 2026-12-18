@@ -1,4 +1,4 @@
 # For the tests: install the CPU build of PyTorch first, e.g.
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-pytest==8.4.2
+pytest>=9.0.3,<10
 ruff==0.17.8
