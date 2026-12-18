@@ -5,8 +5,8 @@ import torch.optim as optim
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-from utils.utils import *
-from utils.models import *
+from utils.utils import ImageFolderDataset, adaptive_instance_normalization, calc_mean_std, get_transform
+from utils.models import Decoder, VGGEncoder
 from tqdm import tqdm
 from torchvision.utils import save_image
 
